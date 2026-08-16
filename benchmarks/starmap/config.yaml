@@ -1,0 +1,5 @@
+include: ../../configs/starmap.yaml
+source: Zenodo record 10698912
+reference_source: GEO GSE115746
+prepared_data_root: data/starmap/processed
+reference_path: data/references/gse115746/reference.h5ad

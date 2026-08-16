@@ -1,0 +1,22 @@
+dataset: starmap
+display_name: STARmap-MVC
+reference: GSE115746 VISp
+scales:
+  small: 250.0
+  visium_like: 500.0
+  large: 1000.0
+seeds: [11, 22, 33, 44, 55]
+epochs: 400
+hidden_dim: 128
+embedding_dim: 50
+arcface_scale: 16.0
+arcface_margin: 0.3
+lambda_graph: 0.1
+temperature_tau: 0.1
+smoothing_alpha: 1.0
+reference_cap_per_type: 500
+marker_top_n_per_type: 50
+normalization: library_size_10000_then_log1p
+graph: alpha_complex_within_sample_only
+evaluated_types: 13
+mapping: benchmarks/starmap/mapping_frozen.json

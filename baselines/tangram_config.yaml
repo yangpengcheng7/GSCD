@@ -1,0 +1,8 @@
+package: tangram-sc==1.0.4
+mode: clusters
+epochs: 1000
+input_target: normalize_total_10000_then_log1p
+input_reference: normalize_total_10000_then_log1p
+reference_cap_per_type: 500
+marker_top_n_per_type: 50
+seeds: [11, 22, 33, 44, 55]

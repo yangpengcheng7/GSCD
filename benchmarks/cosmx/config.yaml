@@ -1,0 +1,6 @@
+include: ../../configs/cosmx.yaml
+source: figshare 25976224 version 2
+reference_source: GEO GSE131907
+prepared_data_root: data/cosmx/processed
+reference_path: data/references/gse131907/reference.h5ad
+primary_estimand: conditional composition over 15 mapped types

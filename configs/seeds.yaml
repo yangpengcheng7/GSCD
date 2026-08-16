@@ -1,0 +1,8 @@
+protocol: frozen_public_benchmarks_20260816
+training_seeds: [11, 22, 33, 44, 55]
+figure6_seed: 22
+figure6_rule: median JSD among five frozen STARmap seeds; rank 3 of 5
+figure7_seed: 44
+figure7_rule: median dataset-level JSD among five frozen CosMx seeds; rank 3 of 5
+bootstrap_seed: 20260815
+bootstrap_repetitions: 10000

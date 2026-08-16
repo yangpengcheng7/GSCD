@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "status": "FROZEN_PHASE2A_20260816",
+    "model_input_changed_from_formal_predictions": false,
+    "retraining_required": false,
+    "source_reviews": [
+      "STARmap_mapping_review_final.tsv",
+      "CosMx_mapping_review_final.tsv"
+    ],
+    "warning": "Broad-category and many-to-one mappings are not exact synonym claims."
+  },
+  "dataset": "starmap",
+  "target": {
+    "Astro-1": "Astro",
+    "Astro-2": "Astro",
+    "Endo": "Endo",
+    "Micro": "Micro",
+    "Oligo": "Oligo",
+    "PVALB": "PVALB",
+    "Reln": "Reln",
+    "SST": "SST",
+    "Smc": "Smc",
+    "VIP": "VIP",
+    "eL2/3": "eL2/3",
+    "eL4": "eL4",
+    "eL5": "eL5",
+    "eL6-1": "eL6",
+    "eL6-2": "eL6"
+  },
+  "reference_column": "cell_subclass",
+  "reference": {
+    "Astro": "Astro",
+    "Endo": "Endo",
+    "Oligo": "Oligo",
+    "Pvalb": "PVALB",
+    "Lamp5": "Reln",
+    "Sncg": "Reln",
+    "Sst": "SST",
+    "SMC": "Smc",
+    "Vip": "VIP",
+    "L2/3 IT": "eL2/3",
+    "L4": "eL4",
+    "L5 IT": "eL5",
+    "L5 PT": "eL5",
+    "L6 IT": "eL6",
+    "L6 CT": "eL6",
+    "L6b": "eL6"
+  },
+  "reference_cluster_prefix": {
+    "Microglia": "Micro"
+  },
+  "excluded_target": {
+    "HPC": "No defensible hippocampal counterpart exists in the VISp reference."
+  }
+}

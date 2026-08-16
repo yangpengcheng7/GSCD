@@ -1,0 +1,9 @@
+package: cell2location==0.1.5
+epochs: 1500
+posterior_samples: 100
+detection_alpha: 20
+input_target: raw_integer_like_X
+input_reference_signatures: means_of_raw_integer_like_X
+reference_cap_per_type: 500
+marker_top_n_per_type: 50
+seeds: [11, 22, 33, 44, 55]

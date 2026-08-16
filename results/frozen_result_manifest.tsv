@@ -1,0 +1,8 @@
+"public_path"	"sha256"	"frozen_status"	"source_path"	"notes"
+"results/starmap_all_type_pcc.tsv"	"0219750f691fd29e321cdbdf6c7a996dc8f691b9d9534920ace8bea1bd1a4e15"	"FROZEN_PHASE2A_20260816"	"phase2a/Fig6_all_type_summary.tsv"	"Byte-for-byte copy"
+"results/cosmx_overall_metrics.tsv"	"96bbbd0dcf2b3e57f96112d8ec97edb3d64890633a557843cd3babd9e0681ad3"	"FROZEN_PHASE2A_20260816"	"phase2a/CosMx_neutrophil_sensitivity_overall.tsv"	"Mechanical row subset"
+"results/cosmx_patient_metrics.tsv"	"085da2402b9d2d47802fd7ca30f2d63a8866dc7f773009ecc4e802ad58eab5b5"	"FROZEN_PHASE2A_20260816"	"formal/results/PATIENT_LEVEL_METHOD_SUMMARY.csv"	"Delimiter changed from comma to tab"
+"results/cosmx_neutrophil_sensitivity.tsv"	"42a91fe213015c7c3881b99a3ad1d10ad632f8ee3a7999ef9b7dd3abe5314fb8"	"FROZEN_PHASE2A_20260816"	"phase2a/CosMx_neutrophil_sensitivity_overall.tsv"	"Mechanical row subset"
+"results/cosmx_neutrophil_sensitivity_patient.tsv"	"dc76503d10a8e9a0c37bec197f63b6f97ddb7a20a413aa206387268408951154"	"FROZEN_PHASE2A_20260816"	"phase2a/CosMx_neutrophil_sensitivity_patient.tsv"	"Byte-for-byte copy"
+"results/starmap_figure6_seed_rank.tsv"	"697996fb40c572a8e057799b03ec9cc39e2f20bf33d5d393f2c11db77a2a7887"	"FROZEN_PHASE2A_20260816"	"phase2a/Fig6_seed_rank.tsv"	"Byte-for-byte copy"
+"results/cosmx_figure7_fov_selection.tsv"	"3d44a75dc664280fba721e68283f01b5c152756b051882895a2b6d6f94266401"	"FROZEN_PHASE2A_20260816"	"phase2a/Fig7_FOV_selection.tsv"	"Byte-for-byte copy"

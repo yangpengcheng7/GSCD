@@ -1,0 +1,5 @@
+# Optional third-party baseline environments; install only for baseline reruns.
+-r requirements.txt
+tangram-sc==1.0.4
+cell2location==0.1.5
+scvi-tools==1.3.3

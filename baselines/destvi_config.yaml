@@ -1,0 +1,8 @@
+package: scvi-tools==1.3.3
+reference_epochs: 300
+spatial_epochs: 1000
+input_target: raw_integer_like_X
+input_reference: raw_integer_like_X
+reference_cap_per_type: 500
+marker_top_n_per_type: 50
+seeds: [11, 22, 33, 44, 55]
