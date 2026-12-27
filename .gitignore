@@ -9,6 +9,8 @@ checkpoints/
 *.rds
 *.mtx
 *.npz
+# Small frozen weights trained on the synthetic example.
+!igscd/expected/encoder.npz
 *.npy
 *.pt
 *.pth
@@ -32,3 +34,10 @@ known_hosts
 credentials
 
 # Small frozen result TSV files in results/ are intentionally tracked.
+
+# Default output folders used by the IGSCD examples.
+igscd/demo/
+igscd/trained/
+igscd/replayed/
+igscd/diagnostic/
+igscd/regenerated/

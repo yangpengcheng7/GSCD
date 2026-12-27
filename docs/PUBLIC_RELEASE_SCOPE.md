@@ -1,6 +1,13 @@
 # Public release scope
 
-## Public now
+## IGSCD 17.0
+
+The `igscd/` directory is the standalone software distribution. It includes the joint calibration
+code, tests, a synthetic example, its small frozen encoder and expected output tables.
+Its [manifest](../igscd/MANIFEST.sha256) covers the other 38 files in that directory.
+No human or animal tissue measurements are included in the IGSCD example.
+
+## Original GSCD release
 
 - core GSCD implementation;
 - public STARmap-MVC and CosMx-NSCLC benchmark adapters;
@@ -10,7 +17,7 @@
 - manuscript-level frozen result tables;
 - original-project baseline wrappers/configuration (without third-party package source).
 
-## Not included in the submission-stage release
+## Outside the original GSCD release
 
 - unrelated, unused, failed, or debug experiments;
 - unpublished extensions and GOLD007;

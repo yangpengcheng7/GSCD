@@ -1,8 +1,31 @@
-# GSCD
+# GSCD and IGSCD
+
+Use [IGSCD 17.0](igscd/README.md) to estimate cell-type fractions from a spot and its neighbours.
+The joint calibration learns from synthetic neighbourhoods with known cell fractions at the centre.
+The [original GSCD implementation](#original-gscd) uses fixed-temperature cosine scores.
+
+## Try IGSCD
+
+Use a fresh Python 3.12 environment. From the root of this repository, run
+
+    cd igscd
+    python -m pip install -r requirements.txt
+    python run.py demo --out demo
+
+The example uses synthetic counts and a stored encoder. It runs on a CPU and checks eight output tables
+against [expected values](igscd/expected/). The main result is a table of fractions in
+`demo/joint.csv` with 144 spots and four cell types. Use a new output directory for every run.
+
+- [Inputs, fitting, replay and tests](igscd/README.md)
+- [How to interpret the estimates and compare the two readouts](docs/IGSCD.md)
+- [Release contents and source notices](igscd/NOTICE.md) and [MIT license](igscd/LICENSE)
+- [IGSCD 17.0 source](https://github.com/yangpengcheng7/GSCD/tree/igscd-v17.0/igscd) and [GSCD baseline](https://github.com/yangpengcheng7/GSCD/tree/4cf71fe0782e18acf3038f05fb2b1070e3bed903)
+
+## Original GSCD
 
 **GSCD: Geometry-consistent Spatial Cell Deconvolution via Hyperspherical Representation Alignment**
 
-This submission-stage repository contains the core GSCD implementation and scripts/configurations needed to reproduce the principal public benchmark analyses reported in the manuscript. It is not a complete laboratory archive and does not contain third-party raw data, large predictions, checkpoints, or unrelated experiments.
+The following commands reproduce the original GSCD benchmarks. Run them from the repository root in a separate environment. The GSCD scripts and the IGSCD command line use different sets of dependencies.
 
 ## What is included
 

@@ -1,0 +1,3 @@
+# The IGSCD archive has its own byte-level checksum manifest.
+igscd/** -text
+igscd/expected/encoder.npz binary

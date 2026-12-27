@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the IGSCD software and the accompanying article when using this version."
+type: software
+title: "IGSCD: joint calibration of central and spatial prototype responses"
+version: "17.0"
+authors:
+  - name: "IGSCD contributors"
+license: MIT
+abstract: "IGSCD estimates cell-type fractions by jointly calibrating angular responses from the same encoder on isolated spots and the spatial graph. This version includes a CPU example, tests, model fitting and separate fraction assignment diagnostics."
+keywords:
+  - spatial transcriptomics
+  - cell-type deconvolution
+  - reference mixtures
+  - graph convolution
+

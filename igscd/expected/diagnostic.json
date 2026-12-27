@@ -1,0 +1,10 @@
+{
+  "raw": 0.09036131030699661,
+  "projected": 0.018109592488507686,
+  "raw_order_projected_values": 0.043598628675343254,
+  "projected_order_raw_values": 0.07830039421404046,
+  "total_gain": 0.07225171781848891,
+  "order_gain": 0.018774976139895854,
+  "values_gain": 0.053476741678593065,
+  "order_gain_at_projected_values": 0.02548903618683556
+}
