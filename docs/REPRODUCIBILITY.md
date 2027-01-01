@@ -1,12 +1,15 @@
 # Reproducibility notes
 
+For the IGSCD manuscript, start with the [paper entry point](../paper/README.md). The [optional extension](IGSCD.md) has its own training and evaluation procedures.
+
 ## Frozen analysis decisions
 
 - Seeds: 11, 22, 33, 44, 55; 400 training epochs for the new public benchmarks.
 - Reference sampling: deterministic cap of 500 cells per mapped type in formal public runs.
 - Marker selection: 50 reference-derived markers per type in the frozen baseline protocol; target truth is not used.
 - Normalization: library-size normalization to 10,000 followed by `log1p` for GSCD/Tangram inputs. cell2location and DestVI wrappers validate and use raw integer-like counts.
-- Core inference: prototype cosine softmax, `tau=0.1`; optional Laplacian smoothing `alpha=1`.
+- In the two external-reference benchmarks, cosine softmax at `tau=0.1` gives `prop_GSCD_raw.csv.gz`. Spatial averaging at `alpha=1` gives the primary IGSCD estimate, `prop_GSCD.csv.gz`.
+- The single-estimator and paired series are separate fits. Match outputs by dataset, field, reference, series, seed and readout. The paper launcher fixes `--marker-top-n 50` and checks `sample_id` before fitting.
 
 ## Metrics
 

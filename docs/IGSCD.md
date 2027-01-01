@@ -1,4 +1,8 @@
-# IGSCD 17.0
+# Optional joint calibration for IGSCD
+
+The [primary estimate](../paper/README.md) uses fixed-temperature cosine fractions and spatial averaging.
+This page describes the optional 17.0 software. The joint estimate has no additional averaging step.
+When reporting a comparison, specify the fitted series, reference, type set and output file.
 
 [Software and setup](../igscd/README.md) · [License](../igscd/LICENSE) · [Citation](../igscd/CITATION.cff)
 
@@ -43,8 +47,8 @@ that depend on the choice of calibration. Their size alone cannot establish whic
 
 ## Reproducible versions
 
-- [IGSCD 17.0](https://github.com/yangpengcheng7/GSCD/tree/igscd-v17.0/igscd) contains the same 39 files as the standalone distribution, including its checksum manifest.
-- [GSCD at 4cf71fe](https://github.com/yangpengcheng7/GSCD/tree/4cf71fe0782e18acf3038f05fb2b1070e3bed903) provides the original encoder and fixed-temperature benchmark workflows. Some original maps use a separate spatial smoothing step.
+- The [17.0 tag](https://github.com/yangpengcheng7/GSCD/tree/igscd-v17.0/igscd) preserves the original 39-file distribution. The current branch clarifies the role of the extension in its README and updates its checksum.
+- [GSCD at 4cf71fe](https://github.com/yangpengcheng7/GSCD/tree/4cf71fe0782e18acf3038f05fb2b1070e3bed903) provides the encoder, cosine readout and spatial solver. The paper entry point fixes the smoothing weight to 1 for the primary benchmark output.
 - [Tests](../igscd/tests/) and [expected outputs](../igscd/expected/) use synthetic data. The example checks the software independently of the tissue studies.
 
 To check the files in a release downloaded from GitHub, use a clean checkout. On systems with GNU coreutils,

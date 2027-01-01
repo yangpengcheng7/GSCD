@@ -1,0 +1,47 @@
+{
+  "method": "IGSCD",
+  "source": "4cf71fe0782e18acf3038f05fb2b1070e3bed903",
+  "complete": "IGSCD",
+  "initial": "Arc+Cosine",
+  "extension": "igscd/run.py (joint.csv)",
+  "benchmarks": {
+    "starmap": {
+      "input": 339,
+      "scored": 336,
+      "types": 13,
+      "groups": 1
+    },
+    "cosmx": {
+      "input": 55448,
+      "scored": 54998,
+      "types": 15,
+      "groups": 232
+    }
+  },
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "fixed_flags": {
+    "reference": "external",
+    "scale": "visium_like",
+    "epochs": 400,
+    "marker-top-n": 50,
+    "group-key": "sample_id",
+    "max-ref-cells-per-type": 500,
+    "arc-s": 16,
+    "arc-m": 0.3,
+    "temperature": 0.1,
+    "smooth-alpha": 1
+  },
+  "table_columns": {
+    "NLL+PLSR": "nll_plsr.csv.gz",
+    "NLL+Cosine": "nll_cosine.csv.gz",
+    "Arc+PLSR": "angular_plsr.csv.gz",
+    "Arc+Cosine": "prop_GSCD_raw.csv.gz",
+    "IGSCD": "prop_GSCD.csv.gz"
+  }
+}

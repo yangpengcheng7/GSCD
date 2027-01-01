@@ -1,4 +1,6 @@
-# Figure reproduction
+# Archived figure scripts
+
+The figure numbers below refer to the original benchmark release. For the current output names and the difference between the single-estimator and paired fits, see the [paper guide](../paper/README.md).
 
 These scripts consume frozen, small result/source-data tables. They do not train a model or select a panel using model performance.
 

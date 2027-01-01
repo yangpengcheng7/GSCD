@@ -1,6 +1,8 @@
-# IGSCD 17.0
+# IGSCD 17.0 · Optional joint calibration
 
-IGSCD estimates cell-type proportions at each spatial location. The central and spatial scores use one graph encoder and one set of reference prototypes. The joint model combines both sets of scores before conversion to fractions. It learns this conversion on synthetic reference mixtures. Each new tissue section requires a new fit.
+The manuscript uses the [primary IGSCD workflow](https://github.com/yangpengcheng7/GSCD/tree/main/paper) for its default fractions. In this standalone extension, `raw.csv` contains the initial cosine estimate and `joint.csv` contains the calibrated estimate. The primary workflow writes its spatially averaged fractions to `prop_GSCD.csv.gz`.
+
+The extension estimates cell-type proportions at each spatial location. The central and spatial scores use one graph encoder and one set of reference prototypes. The joint model combines both sets of scores before conversion to fractions. It learns this conversion on synthetic reference mixtures. Each new tissue section requires a new fit.
 
 ## Run the CPU example
 

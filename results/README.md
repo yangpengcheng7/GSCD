@@ -1,4 +1,6 @@
-# Frozen manuscript-level result tables
+# Archived benchmark tables
+
+Use the [paper protocol](../paper/README.md) to distinguish the single-estimator and paired fits. The tables here retain their original file names and numbering. Match a result to its series before comparing seeds.
 
 These compact tables are frozen derivatives of the formal predictions and Phase 2A review. They are included for transparency; large prediction matrices and checkpoints are not included.
 

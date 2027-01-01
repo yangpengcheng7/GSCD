@@ -1,6 +1,10 @@
 # Public release scope
 
-## IGSCD 17.0
+## Primary IGSCD workflow
+
+The [paper directory](../paper/README.md) identifies the primary estimator, validates the two benchmark grids and provides a paired comparison using the existing source functions. Its manifest records the pinned core files and the manuscript drivers. It contains no tissue measurements, new trained weights or new benchmark results.
+
+## Optional joint calibration, release 17.0
 
 The `igscd/` directory is the standalone software distribution. It includes the joint calibration
 code, tests, a synthetic example, its small frozen encoder and expected output tables.

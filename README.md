@@ -1,113 +1,39 @@
-# GSCD and IGSCD
+# IGSCD
 
-Use [IGSCD 17.0](igscd/README.md) to estimate cell-type fractions from a spot and its neighbours.
-The joint calibration learns from synthetic neighbourhoods with known cell fractions at the centre.
-The [original GSCD implementation](#original-gscd) uses fixed-temperature cosine scores.
+Interpretable geometry-consistent cell-type deconvolution (IGSCD) estimates the cell-type fractions in each spatial transcriptomic spot using an annotated single-cell reference and a spatial graph.
 
-## Try IGSCD
+A shared graph encoder learns representations of the two datasets. Angular supervision acts on the reference cells. At inference, IGSCD averages the reference embeddings within each type and normalizes each mean to form a prototype. A fixed-temperature cosine softmax yields the initial fractions. Spatial averaging on the tissue graph gives the **final IGSCD estimates**.
 
-Use a fresh Python 3.12 environment. From the root of this repository, run
+## Choose an output
 
-    cd igscd
-    python -m pip install -r requirements.txt
-    python run.py demo --out demo
+| Question | Output | Definition |
+| --- | --- | --- |
+| What fractions does IGSCD estimate at each spot? | **`prop_GSCD.csv.gz`** | Final estimate after the graph solve |
+| What did the cosine scores predict before averaging? | `prop_GSCD_raw.csv.gz` | Initial estimate from the same fit |
+| What changes with optional joint calibration? | `joint.csv` in the [extension](igscd/README.md) | Separate estimate learned from synthetic neighbourhoods |
 
-The example uses synthetic counts and a stored encoder. It runs on a CPU and checks eight output tables
-against [expected values](igscd/expected/). The main result is a table of fractions in
-`demo/joint.csv` with 144 spots and four cell types. Use a new output directory for every run.
+The file stem `GSCD` and the package name `gscd` come from the [original implementation](https://github.com/yangpengcheng7/GSCD/tree/4cf71fe0782e18acf3038f05fb2b1070e3bed903). The manuscript reports the first row as IGSCD. Joint calibration runs separately and supplies no input to that estimate.
 
-- [Inputs, fitting, replay and tests](igscd/README.md)
-- [How to interpret the estimates and compare the two readouts](docs/IGSCD.md)
-- [Release contents and source notices](igscd/NOTICE.md) and [MIT license](igscd/LICENSE)
-- [IGSCD 17.0 source](https://github.com/yangpengcheng7/GSCD/tree/igscd-v17.0/igscd) and [GSCD baseline](https://github.com/yangpengcheng7/GSCD/tree/4cf71fe0782e18acf3038f05fb2b1070e3bed903)
+## Reproduce the primary method
 
-## Original GSCD
-
-**GSCD: Geometry-consistent Spatial Cell Deconvolution via Hyperspherical Representation Alignment**
-
-The following commands reproduce the original GSCD benchmarks. Run them from the repository root in a separate environment. The GSCD scripts and the IGSCD command line use different sets of dependencies.
-
-## What is included
-
-- The paper-used shared two-layer GCN, DGI-inspired local graph contrastive objective, direct ArcFace classifier, prototype construction, cosine-softmax inference, and optional Laplacian smoothing.
-- Public adapters and frozen mappings for STARmap-MVC and CosMx-NSCLC.
-- The manuscript metric definitions, patient-level aggregation, percentile bootstrap, and missing-neutrophil sensitivity code.
-- Frozen configurations, seeds, small manuscript-level result tables, and Figure 6/7 and Supplementary Figure S1/S2 scripts.
-- Original-project wrappers for Tangram, cell2location, and DestVI; third-party implementations are installed from their own packages and are not vendored here.
-
-## Method scope
-
-The shared encoder has two graph-convolution layers (input to 128 dimensions, then 50 dimensions) with shared weights across reference and spatial inputs. The target branch uses row-shuffle corruption, local neighborhood readout, and a bilinear discriminator. The training loss is
-
-`L = L_ArcFace + 0.1 L_graph`,
-
-with ArcFace scale `s=16` and margin `m=0.3`. Reference prototypes are used for cosine-softmax inference with `tau=0.1`; Laplacian smoothing with `alpha=1` is optional spatial regularization.
-
-## Environment
+From the repository root, use Python 3.10 or later to check the sources and inspect the two study protocols. These commands use the standard library and start no fits.
 
 ```bash
-conda env create -f environment.yml
-conda activate gscd-submission
+python -B paper/igscd.py check
+python -B paper/igscd.py plan --dataset starmap --seed 11
+python -B paper/igscd.py plan --dataset cosmx --series table1 --seed 11
 ```
 
-The exact compact pip alternative is in `requirements.txt`; optional baseline packages are in `requirements-baselines.txt`.
+The [paper guide](paper/README.md) covers input validation, training, file names and the two experimental series. Use `full` for a single IGSCD fit and `table1` for the paired training and readout comparison. The two series have separate output directories even when the seed labels match.
 
-## Data and preprocessing
+- [STARmap mouse visual cortex](benchmarks/starmap/README.md) and [CosMx lung tumors](benchmarks/cosmx/README.md)
+- [Data sources](docs/DATA_PROVENANCE.md), [label mapping](docs/MAPPING_NOTES.md) and [metrics](docs/REPRODUCIBILITY.md)
+- [External method adapters](baselines/README.md), [archived summaries](results/README.md) and [figure scripts](figures/README.md)
 
-Third-party data are not redistributed. Download them from the sources listed in the benchmark READMEs and place them under `data/downloads/`. Example commands using the real CLIs are:
+## Optional joint calibration
 
-```bash
-python benchmarks/starmap/prepare_source.py --help
-python benchmarks/starmap/prepare_reference.py --help
-python benchmarks/cosmx/prepare_source.py --help
-python benchmarks/cosmx/prepare_reference.py --help
-```
+The [standalone extension](igscd/README.md) combines central and spatial responses. Its CPU example uses synthetic data, a stored encoder and a separate environment. Read the [interpretation guide](docs/IGSCD.md) before comparing its outputs with the primary estimator. The [17.0 release](https://github.com/yangpengcheng7/GSCD/tree/igscd-v17.0/igscd) preserves the original calibration software and example.
 
-The intended prepared layout is:
+## Reproducibility and license
 
-```text
-data/starmap/processed/{small,visium_like,large}/
-data/cosmx/processed/{small,visium_like,large}/
-data/references/gse115746/reference.h5ad
-data/references/gse131907/reference.h5ad
-```
-
-Each scale directory contains `pseudo_st.h5ad` and `true_composition.csv`. See the benchmark READMEs for complete schema requirements and example preprocessing calls.
-
-## Run GSCD
-
-First perform a non-training preflight:
-
-```bash
-python scripts/run_gscd.py --dataset starmap --scale visium_like --reference external --preflight-only
-python scripts/run_gscd.py --dataset cosmx --scale visium_like --reference external --preflight-only
-```
-
-Formal public-benchmark runs use five fixed seeds and 400 epochs:
-
-```bash
-python scripts/run_gscd.py --dataset starmap --scale visium_like --reference external --seed 22 --epochs 400
-python scripts/run_gscd.py --dataset cosmx --scale visium_like --reference external --seed 44 --epochs 400
-```
-
-Run the other seeds listed in `configs/seeds.yaml` identically. Outputs are written to `results/runs/`; this directory is ignored because full prediction matrices are large.
-
-## Evaluate and regenerate figures
-
-```bash
-python scripts/evaluate.py --prediction prediction.csv --truth truth.csv --output-dir results/evaluation
-python figures/figure6_starmap.py
-python figures/figure7_cosmx.py
-python figures/supplementary_figure_s1.py --output figures/generated/supplementary_figure_s1.png
-python figures/supplementary_figure_s2.py
-```
-
-The CosMx primary estimand is conditional composition over 15 mapped types. Truth is renormalized within retained mapped mass; the 450 of 55,448 zero-coverage spots are excluded. JSD is the natural-log Jensen-Shannon **divergence**, not SciPy's square-root distance. The full-truth sensitivity appends a zero neutrophil prediction, evaluates all 55,448 spots, and leaves neutrophil PCC undefined.
-
-## Reproducibility boundary
-
-Frozen small tables reproduce the reported manuscript-level values without distributing multi-gigabyte predictions. Recomputing those tables from predictions requires the separately archived frozen prediction matrices. Downloading public data and running the commands above reproduces the analysis from preprocessing onward, but it is computationally substantial. See `docs/REPRODUCIBILITY.md` and `docs/PUBLIC_RELEASE_SCOPE.md`.
-
-## License
-
-MIT; the `LICENSE` file is retained from the existing public repository.
+The [release scope](docs/PUBLIC_RELEASE_SCOPE.md) lists included software and data. Use the cited revision and version-specific output definitions when reporting results. Software is distributed under the [MIT license](LICENSE). Study data follow their source terms.
